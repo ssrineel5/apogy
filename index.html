@@ -383,8 +383,11 @@ const tEl=$("#toast");let tT;const toast=m=>{tEl.textContent=m;tEl.classList.add
 const root=document.documentElement;const isDark=()=>root.dataset.mode==="dark";
 const fine=matchMedia("(pointer:fine)").matches;
 const tsw=$("#tsw");const syncSw=()=>{const d=isDark();tsw.setAttribute("aria-checked",d);$$(".tswrap .lb").forEach(l=>l.classList.toggle("a",(l.dataset.m==="dark")===d))};
-const setTheme=(n,x=innerWidth/2,y=innerHeight/2)=>{if((n==="dark")===isDark())return;const apply=()=>{root.dataset.mode=n;readPal();syncSw();try{localStorage.setItem("srTheme2",n)}catch(e){}};
-  if(document.startViewTransition&&!RM){const r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));const vt=document.startViewTransition(apply);vt.ready.then(()=>root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${r}px at ${x}px ${y}px)`]},{duration:800,easing:"cubic-bezier(.2,.8,.2,1)",pseudoElement:"::view-transition-new(root)"})).catch(()=>{})}
+let vtBusy=false,lastT=0;
+const setTheme=(n,x=innerWidth/2,y=innerHeight/2)=>{if((n==="dark")===isDark()||vtBusy)return;const apply=()=>{root.dataset.mode=n;readPal();syncSw();try{localStorage.setItem("srTheme2",n)}catch(e){}};
+  const now=performance.now(),quick=now-lastT<900;lastT=now;
+  if(quick){apply();return}
+  if(document.startViewTransition&&!RM){vtBusy=true;const r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));const vt=document.startViewTransition(apply);vt.ready.then(()=>root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${r}px at ${x}px ${y}px)`]},{duration:800,easing:"cubic-bezier(.2,.8,.2,1)",pseudoElement:"::view-transition-new(root)"})).catch(()=>{});vt.finished.catch(()=>{}).finally(()=>{vtBusy=false});setTimeout(()=>{vtBusy=false},1500)}
   else{root.classList.add("fade");apply();setTimeout(()=>root.classList.remove("fade"),550)}};
 const ctr=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
 $("#themeBtn").addEventListener("click",e=>setTheme(isDark()?"light":"dark",...ctr(e.currentTarget)));
@@ -486,11 +489,11 @@ const fxc=document.createElement("canvas");fxc.className="fx";fxc.setAttribute("
 const FWC=[["#ff5470","#ffb3c1"],["#3048ff","#9fb0ff"],["#ffb703","#fff1b8"],["#00c49a","#a7f3d0"],["#a855f7","#e9d5ff"],["#ff7a59","#ffd0c2"]];
 const fxStart=()=>{if(!fxOn){fxOn=1;requestAnimationFrame(fxLoop)}};
 function confetti(x,y,n=90){if(RM)return;const cols=[css("--ac"),"#ff7a59","#0e9384","#f5b700",css("--ink")];for(let i=0;i<n;i++){const a=Math.random()*6.28,sp=3+Math.random()*8;bits.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-5,r:Math.random()*6.28,vr:(Math.random()-.5)*.4,c:cols[i%cols.length],l:1,w:5+Math.random()*5})}fxStart()}
-function boom(x,y,n=120){if(RM)return;const [c1,c2]=FWC[Math.random()*FWC.length|0],ring=Math.random()<.35;
+function boom(x,y,n=120){if(RM||fw.length>2200)return;const [c1,c2]=FWC[Math.random()*FWC.length|0],ring=Math.random()<.35;
   for(let i=0;i<n;i++){const a=i/n*6.283+Math.random()*.08,sp=ring?4.6+Math.random()*.6:1+Math.random()*5.2;fw.push({x,y,px:x,py:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:1,d:.009+Math.random()*.008,c:Math.random()<.7?c1:c2,tw:Math.random()<.3})}
   flashes.push({x,y,l:1,c:c2});fxStart()}
 function rocket(x,ty){if(RM){boom(x,ty);return}rkts.push({x,y:innerHeight+10,vx:(Math.random()-.5)*1.2,vy:-(11+Math.random()*3),ty,tr:[]});fxStart()}
-function volley(){const n=3+(Math.random()*2|0);for(let i=0;i<n;i++)setTimeout(()=>rocket(innerWidth*(.15+Math.random()*.7),innerHeight*(.12+Math.random()*.3)),i*220)}
+let lastV=0;function volley(){const now=performance.now();if(now-lastV<350||rkts.length>8||fw.length>1600)return;lastV=now;const n=3+(Math.random()*2|0);for(let i=0;i<n;i++)setTimeout(()=>rocket(innerWidth*(.15+Math.random()*.7),innerHeight*(.12+Math.random()*.3)),i*220)}
 function fxLoop(){const d=Math.min(2,devicePixelRatio||1),W2=innerWidth,H2=innerHeight;if(fxc.width!==Math.round(W2*d)||fxc.height!==Math.round(H2*d)){fxc.width=W2*d;fxc.height=H2*d}fg.setTransform(d,0,0,d,0,0);fg.clearRect(0,0,W2,H2);
   rkts=rkts.filter(r=>{r.x+=r.vx;r.y+=r.vy;r.vy*=.985;r.tr.push([r.x,r.y]);if(r.tr.length>18)r.tr.shift();
     for(let i=1;i<r.tr.length;i++){fg.globalAlpha=i/r.tr.length*.8;fg.strokeStyle="#ffb703";fg.lineWidth=i/r.tr.length*3;fg.beginPath();fg.moveTo(r.tr[i-1][0],r.tr[i-1][1]);fg.lineTo(r.tr[i][0],r.tr[i][1]);fg.stroke()}
@@ -566,7 +569,7 @@ $("#fo").addEventListener("input",e=>{const v=e.target.value.trim();$("#otherLbl
 $("#fm").addEventListener("input",e=>{$("#cc").textContent=`${e.target.value.length} / 1200`});
 
 /* keyboard fun */
-addEventListener("keydown",e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.target.closest("input,textarea,select,[contenteditable]"))return;const k=e.key.toLowerCase();
+addEventListener("keydown",e=>{if(e.repeat||e.metaKey||e.ctrlKey||e.altKey||e.target.closest("input,textarea,select,[contenteditable]"))return;const k=e.key.toLowerCase();
   if(k==="t")setTheme(isDark()?"light":"dark",innerWidth/2,innerHeight/2);
   if(k==="l")volley()});
 }
