@@ -367,7 +367,7 @@ footer{border-top:1px solid var(--line)}
 </section>
 <footer>
   <div class="fbig" id="fbig" aria-hidden="true">apogy</div>
-  <div class="keys mono">psst · press <kbd>T</kbd> to flip the theme, <kbd>L</kbd> to launch a rocket</div>
+  <div class="keys mono">psst · press <kbd>T</kbd> to flip the theme, <kbd>L</kbd> to launch fireworks</div>
   <div class="fr"><span>© 2026 Apogy Labs · Founded by Srineel Raghavendra · Mountain House, California</span><nav><a href="https://ssrineel5.github.io">Portfolio</a><a href="https://github.com/ssrineel5">GitHub</a><a href="https://devpost.com/ssrineel5">Devpost</a><a href="https://docs.google.com/document/d/1eBkFdcXwUfUbEYOABZISzDnPngbEywwekJ467zqR8k8/edit?usp=sharing">Résumé</a></nav></div>
 </footer>
 
@@ -444,7 +444,7 @@ const draw=t=>{if(scrollY<innerHeight*1.2){sx+=(mx-sx)*.06;sy+=(my-sy)*.06;const
   const dotU=k<1?ease:.5,dx=x0+(x1-x0)*dotU,dy=base-(base-py)*4*dotU*(1-dotU);
   g.fillStyle=ac;g.beginPath();g.arc(dx,dy,5,0,7);g.fill();if(k>=1){g.globalAlpha=.18+.12*Math.sin(t/500);g.beginPath();g.arc(dx,dy,14,0,7);g.fill();g.globalAlpha=1;g.fillStyle=css("--mute");g.font='500 11px "JetBrains Mono",monospace';g.textAlign="center";g.fillText(nLaunch?"apogee":"apogee · tap anywhere to launch",dx,dy-22);g.textAlign="start"}
   launches=launches.filter(L=>{const u=(t-L.t)/1900;if(u>1)return false;const e2=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;const uu=L.dir>0?e2:1-e2;const x=x0+(x1-x0)*uu,y=base-(base-py)*4*uu*(1-uu);L.tr.push([x,y]);if(L.tr.length>30)L.tr.shift();
-    if(!L.pop&&u>.5){L.pop=1;for(let i=0;i<30;i++){const a=Math.random()*6.28,s=1+Math.random()*3.2;sparks.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1})}}
+    if(!L.pop&&u>.5){L.pop=1;const r=cv.getBoundingClientRect();boom(x+r.left,y+r.top,90)}
     for(let i=1;i<L.tr.length;i++){g.globalAlpha=i/L.tr.length*.7;g.strokeStyle=ac;g.lineWidth=i/L.tr.length*3;g.beginPath();g.moveTo(L.tr[i-1][0],L.tr[i-1][1]);g.lineTo(L.tr[i][0],L.tr[i][1]);g.stroke()}g.globalAlpha=1;
     const ang=Math.atan2(-(base-py)*4*(1-2*uu)*L.dir,(x1-x0)*L.dir);g.save();g.translate(x,y);g.rotate(ang);g.fillStyle=ink;g.beginPath();g.moveTo(9,0);g.lineTo(-6,-4.5);g.lineTo(-3,0);g.lineTo(-6,4.5);g.closePath();g.fill();g.fillStyle="#ff7a59";g.beginPath();g.arc(-7,0,2+Math.random()*1.5,0,7);g.fill();g.restore();return true});
   sparks=sparks.filter(p=>p.l>0);sparks.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.vx*=.98;p.l-=.018;g.globalAlpha=Math.max(0,p.l);g.fillStyle=ac;g.beginPath();g.arc(p.x,p.y,2,0,7);g.fill()});g.globalAlpha=1;
@@ -481,10 +481,26 @@ $("#plan").addEventListener("click",e=>{const b=e.target.closest(".pi");if(!b)re
 
 const whoV=()=>{const v=($('input[name="who"]:checked')||{}).value||"";return v==="__other"?($("#fo").value.trim()||"Other"):v};
 $("#rf").addEventListener("submit",e=>{e.preventDefault();const body=`Name: ${$("#fn").value}\nEmail: ${$("#fe").value}\nFor: ${whoV()}\n\n${$("#fm").value}`;location.href=`mailto:ssrineel5@gmail.com?subject=${encodeURIComponent("Request from "+$("#fn").value)}&body=${encodeURIComponent(body)}`;$("#done").classList.add("on");confetti(...ctr($("#sendB")),120);$("#sendT").textContent="✓ Opening your email";setTimeout(()=>$("#sendT").textContent="Send request",3200);toast("Request ready to send")});
-/* confetti */
-const fxc=document.createElement("canvas");fxc.className="fx";fxc.setAttribute("aria-hidden","true");document.body.appendChild(fxc);const fg=fxc.getContext("2d");let bits=[],fxOn=0;
-function confetti(x,y,n=90){if(RM)return;const cols=[css("--ac"),"#ff7a59","#0e9384","#f5b700",css("--ink")];for(let i=0;i<n;i++){const a=Math.random()*6.28,sp=3+Math.random()*8;bits.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-5,r:Math.random()*6.28,vr:(Math.random()-.5)*.4,c:cols[i%cols.length],l:1,w:5+Math.random()*5})}if(!fxOn){fxOn=1;requestAnimationFrame(fxLoop)}}
-function fxLoop(){const d=Math.min(2,devicePixelRatio||1);if(fxc.width!==Math.round(innerWidth*d)||fxc.height!==Math.round(innerHeight*d)){fxc.width=innerWidth*d;fxc.height=innerHeight*d}fg.setTransform(d,0,0,d,0,0);fg.clearRect(0,0,innerWidth,innerHeight);bits=bits.filter(b=>b.l>0);bits.forEach(b=>{b.vy+=.25;b.vx*=.985;b.x+=b.vx;b.y+=b.vy;b.r+=b.vr;b.l-=.011;fg.save();fg.globalAlpha=Math.max(0,b.l);fg.translate(b.x,b.y);fg.rotate(b.r);fg.fillStyle=b.c;fg.fillRect(-b.w/2,-b.w/4,b.w,b.w/2);fg.restore()});if(bits.length)requestAnimationFrame(fxLoop);else{fxOn=0;fg.clearRect(0,0,innerWidth,innerHeight)}}
+/* confetti + fireworks */
+const fxc=document.createElement("canvas");fxc.className="fx";fxc.setAttribute("aria-hidden","true");document.body.appendChild(fxc);const fg=fxc.getContext("2d");let bits=[],rkts=[],fw=[],flashes=[],fxOn=0;
+const FWC=[["#ff5470","#ffb3c1"],["#3048ff","#9fb0ff"],["#ffb703","#fff1b8"],["#00c49a","#a7f3d0"],["#a855f7","#e9d5ff"],["#ff7a59","#ffd0c2"]];
+const fxStart=()=>{if(!fxOn){fxOn=1;requestAnimationFrame(fxLoop)}};
+function confetti(x,y,n=90){if(RM)return;const cols=[css("--ac"),"#ff7a59","#0e9384","#f5b700",css("--ink")];for(let i=0;i<n;i++){const a=Math.random()*6.28,sp=3+Math.random()*8;bits.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-5,r:Math.random()*6.28,vr:(Math.random()-.5)*.4,c:cols[i%cols.length],l:1,w:5+Math.random()*5})}fxStart()}
+function boom(x,y,n=120){if(RM)return;const [c1,c2]=FWC[Math.random()*FWC.length|0],ring=Math.random()<.35;
+  for(let i=0;i<n;i++){const a=i/n*6.283+Math.random()*.08,sp=ring?4.6+Math.random()*.6:1+Math.random()*5.2;fw.push({x,y,px:x,py:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:1,d:.009+Math.random()*.008,c:Math.random()<.7?c1:c2,tw:Math.random()<.3})}
+  flashes.push({x,y,l:1,c:c2});fxStart()}
+function rocket(x,ty){if(RM){boom(x,ty);return}rkts.push({x,y:innerHeight+10,vx:(Math.random()-.5)*1.2,vy:-(11+Math.random()*3),ty,tr:[]});fxStart()}
+function volley(){const n=3+(Math.random()*2|0);for(let i=0;i<n;i++)setTimeout(()=>rocket(innerWidth*(.15+Math.random()*.7),innerHeight*(.12+Math.random()*.3)),i*220)}
+function fxLoop(){const d=Math.min(2,devicePixelRatio||1),W2=innerWidth,H2=innerHeight;if(fxc.width!==Math.round(W2*d)||fxc.height!==Math.round(H2*d)){fxc.width=W2*d;fxc.height=H2*d}fg.setTransform(d,0,0,d,0,0);fg.clearRect(0,0,W2,H2);
+  rkts=rkts.filter(r=>{r.x+=r.vx;r.y+=r.vy;r.vy*=.985;r.tr.push([r.x,r.y]);if(r.tr.length>18)r.tr.shift();
+    for(let i=1;i<r.tr.length;i++){fg.globalAlpha=i/r.tr.length*.8;fg.strokeStyle="#ffb703";fg.lineWidth=i/r.tr.length*3;fg.beginPath();fg.moveTo(r.tr[i-1][0],r.tr[i-1][1]);fg.lineTo(r.tr[i][0],r.tr[i][1]);fg.stroke()}
+    fg.globalAlpha=1;fg.save();fg.translate(r.x,r.y);fg.rotate(Math.atan2(r.vy,r.vx)+Math.PI/2);fg.fillStyle=css("--ink");fg.beginPath();fg.moveTo(0,-11);fg.lineTo(4.5,4);fg.lineTo(0,1.5);fg.lineTo(-4.5,4);fg.closePath();fg.fill();fg.fillStyle="#ff7a59";fg.beginPath();fg.arc(0,6,2+Math.random()*2,0,7);fg.fill();fg.restore();
+    if(r.y<=r.ty||r.vy>-2){boom(r.x,r.y);return false}return true});
+  flashes=flashes.filter(f=>f.l>0);flashes.forEach(f=>{fg.globalAlpha=f.l*.35;fg.fillStyle=f.c;fg.beginPath();fg.arc(f.x,f.y,(1-f.l)*60+10,0,7);fg.fill();f.l-=.08});
+  fw=fw.filter(p=>p.l>0);fw.forEach(p=>{p.px=p.x;p.py=p.y;p.vx*=.965;p.vy=p.vy*.965+.07;p.x+=p.vx;p.y+=p.vy;p.l-=p.d;const a=Math.max(0,p.l)*(p.tw&&p.l<.5?(Math.random()<.5?1:.2):1);
+    fg.globalAlpha=a;fg.strokeStyle=p.c;fg.lineWidth=2;fg.lineCap="round";fg.beginPath();fg.moveTo(p.px,p.py);fg.lineTo(p.x,p.y);fg.stroke()});
+  bits=bits.filter(b=>b.l>0);bits.forEach(b=>{b.vy+=.25;b.vx*=.985;b.x+=b.vx;b.y+=b.vy;b.r+=b.vr;b.l-=.011;fg.save();fg.globalAlpha=Math.max(0,b.l);fg.translate(b.x,b.y);fg.rotate(b.r);fg.fillStyle=b.c;fg.fillRect(-b.w/2,-b.w/4,b.w,b.w/2);fg.restore()});
+  fg.globalAlpha=1;if(bits.length||rkts.length||fw.length||flashes.length)requestAnimationFrame(fxLoop);else{fxOn=0;fg.clearRect(0,0,W2,H2)}}
 
 /* rocket launches */
 const launch=()=>{launches.push({t:performance.now(),dir:Math.random()<.5?1:-1,tr:[]});nLaunch++;if(nLaunch===5)toast("Five launches. Mission control is impressed.");if(nLaunch===15)toast("Okay, you really like rockets.")};
@@ -552,7 +568,7 @@ $("#fm").addEventListener("input",e=>{$("#cc").textContent=`${e.target.value.len
 /* keyboard fun */
 addEventListener("keydown",e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.target.closest("input,textarea,select,[contenteditable]"))return;const k=e.key.toLowerCase();
   if(k==="t")setTheme(isDark()?"light":"dark",innerWidth/2,innerHeight/2);
-  if(k==="l"){if(scrollY<innerHeight*.7)launch();else confetti(innerWidth/2,innerHeight*.45,100)}});
+  if(k==="l")volley()});
 }
 </script>
 </body>
