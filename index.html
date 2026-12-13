@@ -370,9 +370,10 @@ main:focus{outline:none}
       </div><div class="otherw" id="otherW"><div><div class="fl"><input id="fo" maxlength="60" placeholder=" " tabindex="-1"><label for="fo">Type who it's for</label></div></div></div></fieldset>
       <div class="fl"><textarea id="fm" maxlength="1200" placeholder=" "></textarea><label for="fm" id="fmL">What does your club need?</label><small class="cc" id="cc">0 / 1200</small></div>
       <label class="agree"><input type="checkbox" id="fa" required><span>I'm 13 or older, or I'm a parent, guardian or teacher sending this for a younger student.</span></label>
-      <p class="fine">Sending opens your own email app with this message addressed to ssrineel5@gmail.com. I use your name, email and message only to reply about your request. This site doesn't store any of it. See the <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms</a>.</p>
+      <input type="checkbox" name="botcheck" id="fbot" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <p class="fine">Pressing send delivers your message to ssrineel5@gmail.com through Web3Forms, a form-delivery service. I use your name, email and message only to reply about your request. This site doesn't store any of it. See the <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms</a>.</p>
       <div><button class="btn pri" id="sendB"><span id="sendT">Send request</span> <span class="ar">→</span></button></div>
-      <p class="done" id="done">Your email app should open with this filled in. If it doesn't, write to ssrineel5@gmail.com.</p>
+      <p class="done" id="done" role="status">Sent! I'll reply to the email you gave with a plan.</p>
     </form>
   </div>
 </section>
@@ -500,7 +501,18 @@ const rT=()=>{$("#plan").innerHTML=tasks.map(([n,o,d],i)=>`<button class="pi ${d
 $("#plan").addEventListener("click",e=>{const b=e.target.closest(".pi");if(!b)return;const t=tasks[+b.dataset.i];t[2]=t[2]?0:1;rT();if(tasks.every(x=>x[2]))toast("Event ready to go")});
 
 const whoV=()=>{const v=($('input[name="who"]:checked')||{}).value||"";return v==="__other"?($("#fo").value.trim()||"Other"):v};
-$("#rf").addEventListener("submit",e=>{e.preventDefault();const body=`Name: ${$("#fn").value}\nEmail: ${$("#fe").value}\nFor: ${whoV()}\n\n${$("#fm").value}`;location.href=`mailto:ssrineel5@gmail.com?subject=${encodeURIComponent("Request from "+$("#fn").value)}&body=${encodeURIComponent(body)}`;$("#done").classList.add("on");confetti(...ctr($("#sendB")),120);$("#sendT").textContent="✓ Opening your email";setTimeout(()=>$("#sendT").textContent="Send request",3200);toast("Request ready to send")});
+let sending=false;
+$("#rf").addEventListener("submit",async e=>{e.preventDefault();if(sending)return;
+  const name=$("#fn").value.trim(),email=$("#fe").value.trim(),who=whoV(),msg=$("#fm").value.trim(),done=$("#done"),T=$("#sendT");
+  const body=`Name: ${name}\nEmail: ${email}\nFor: ${who}\n\n${msg}`;
+  sending=true;T.textContent="Sending…";done.classList.remove("on");
+  try{const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
+      body:JSON.stringify({access_key:"3c24938a-1986-44c4-9c59-7709f51a5241",subject:`New Apogy request from ${name} (${who})`,from_name:"apogy.app",name,email,who_its_for:who,message:msg||"(no message)",botcheck:$("#fbot").checked})});
+    const j=await r.json().catch(()=>({}));if(!r.ok||!j.success)throw new Error(j.message||"send failed");
+    done.textContent="Sent! I'll reply to the email you gave with a plan.";done.classList.add("on");T.textContent="✓ Sent";confetti(...ctr($("#sendB")),120);toast("Request sent");
+    $("#rf").reset();$("#otherW").classList.remove("on");$("#otherLbl").textContent="Other ✎";$("#cc").textContent="0 / 1200";$("#fmL").textContent="What does your club need?"}
+  catch(err){done.innerHTML=`Couldn't send right now. <a href="mailto:ssrineel5@gmail.com?subject=${encodeURIComponent("Request from "+name)}&body=${encodeURIComponent(body)}" style="color:var(--ac)">Email it instead</a> and it'll reach me.`;done.classList.add("on");T.textContent="Send request";toast("Couldn't send. Try the email link.")}
+  finally{sending=false;setTimeout(()=>{if(T.textContent==="✓ Sent")T.textContent="Send request"},3500)}});
 /* confetti + fireworks */
 const fxc=document.createElement("canvas");fxc.className="fx";fxc.setAttribute("aria-hidden","true");document.body.appendChild(fxc);const fg=fxc.getContext("2d");let bits=[],rkts=[],fw=[],flashes=[],fxOn=0;
 const FWC=[["#ff5470","#ffb3c1"],["#3048ff","#9fb0ff"],["#ffb703","#fff1b8"],["#00c49a","#a7f3d0"],["#a855f7","#e9d5ff"],["#ff7a59","#ffd0c2"]];
