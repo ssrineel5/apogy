@@ -163,7 +163,7 @@ button.ck{width:100%;border:0;background:none;color:inherit;font:inherit;font-si
   <div class="ng up">
     <div><div class="roll" data-n="23" data-s="+"></div><p>client websites launched</p></div>
     <div><div class="roll" data-n="4"></div><p>states with clients</p></div>
-    <div><div class="roll" data-n="4"></div><p>certifications earned</p></div>
+    <div><div class="roll" id="certN" data-n="7"></div><p>certifications earned · <a href="https://ssrineel5.github.io/#certifications" style="color:var(--ac)">see all ↗</a></p></div>
     <div><div class="roll" data-n="30" data-s="+"></div><p>volunteer hours</p></div>
   </div>
 </section>
@@ -247,11 +247,13 @@ button.ck{width:100%;border:0;background:none;color:inherit;font:inherit;font-si
       <p class="s up">Off the screen I coach youth basketball, play tennis, design rockets and volunteer in my community. Everything I've made lives at the links below.</p>
       <div class="links up"><a class="btn" href="https://ssrineel5.github.io">Portfolio</a><a class="btn" href="https://github.com/ssrineel5">GitHub</a><a class="btn" href="https://devpost.com/ssrineel5">Devpost</a><a class="btn pri" href="https://docs.google.com/document/d/1eBkFdcXwUfUbEYOABZISzDnPngbEywwekJ467zqR8k8/edit?usp=sharing">Résumé <span class="ar">↗</span></a></div>
       <div class="creds up">
-        <div class="mono" style="margin-bottom:10px">certifications</div>
-        <div class="cr"><span><b>Building AI Agents with MongoDB</b><small>MongoDB · Dec 2026</small></span><a href="https://www.credly.com/badges/1beff1d2-2f2b-4998-9854-786e1520f898/public_url">verify ↗</a></div>
-        <div class="cr"><span><b>Create Image Captioning Models</b><small>Google Cloud course, Simplilearn SkillUp · Dec 2026</small></span><a href="https://simpli-web.app.link/e/blTeuLrCN8b">view ↗</a></div>
-        <div class="cr"><span><b>Introduction to Generative AI</b><small>Google</small></span><a href="https://www.skills.google/public_profiles/55815254-2979-4fd9-9d2d-3b34cc2f481a/badges/30277636">verify ↗</a></div>
-        <div class="cr"><span><b>Youth Leadership Program, Speech</b><small>Toastmasters International</small></span><span></span></div>
+        <div class="mono" style="margin-bottom:10px">latest certifications</div>
+        <div id="credList">
+          <div class="cr"><span><b>Business Analytics with Excel</b><small>Simplilearn SkillUp · Microsoft · Dec 2026</small></span><a href="https://simpli-web.app.link/e/SsPICn31O8b">view ↗</a></div>
+          <div class="cr"><span><b>Social Media Marketing</b><small>HP LIFE · HP Foundation · Dec 2026</small></span><a href="https://www.life-global.org/certificate/9cab7a62-6b07-47fe-8963-0abebd74bf12">view ↗</a></div>
+          <div class="cr"><span><b>An Introduction to Nature, Business, and Finance</b><small>UNDP · Learning for Nature · Dec 2026</small></span><a href="https://ssrineel5.github.io/certs/undp-nature-business-finance.jpg">view ↗</a></div>
+        </div>
+        <a class="btn" id="credAll" href="https://ssrineel5.github.io/#certifications" style="margin-top:14px">See all 7 certifications <span class="ar">↗</span></a>
       </div>
     </div>
     <div class="tl">
@@ -493,6 +495,11 @@ const rollIt=()=>$$(".col").forEach((c,i)=>{c.style.transitionDelay=i*90+"ms";c.
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add("in");if(e.target.classList.contains("ng"))rollIt();io.unobserve(e.target)}),{threshold:.15});$$(".up").forEach(el=>io.observe(el));
 if(RM)rollIt();
+
+/* Certification count and latest list come from ssrineel5.github.io/certs.json, so a new certificate there updates this page too. Under 10 shows the exact count; from 10 it rounds down to the nearest 5 with a plus (12 -> 10+, 23 -> 20+). */
+const setRoll=(r,v)=>{const n=String(v.n),s=v.s||"";r.dataset.n=n;r.dataset.s=s;r.innerHTML=[...n].map(d=>`<span class="col" data-d="${d}">${Array.from({length:10},(_,i)=>`<span>${i}</span>`).join("")}</span>`).join("")+(s?`<em>${s}</em>`:"");if(RM||r.closest(".ng.in"))requestAnimationFrame(()=>r.querySelectorAll(".col").forEach((c,i)=>{c.style.transitionDelay=i*90+"ms";c.style.transform=`translateY(-${c.dataset.d}em)`}))};
+const certShow=k=>k<10?{n:k}:{n:Math.floor(k/5)*5,s:"+"};
+fetch("https://ssrineel5.github.io/certs.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(d=>{if(!Array.isArray(d)||!d.length)return;const v=certShow(d.length);setRoll($("#certN"),v);$("#credAll").innerHTML=`See all ${v.n}${v.s||""} certifications <span class="ar">↗</span>`;$("#credList").innerHTML=d.filter(c=>c.u).slice(0,3).map(c=>`<div class="cr"><span><b>${esc(c.t)}</b><small>${esc(c.o)}${/\d{4}/.test(c.d)?" · "+esc(c.d.replace(/^.*?,\s*/,"")):""}</small></span><a href="${esc(c.u.startsWith("http")?c.u:"https://ssrineel5.github.io/"+c.u)}">view ↗</a></div>`).join("")}).catch(()=>{});
 
 let target=scrollY,cur=scrollY,raf=0;const smooth=!RM&&matchMedia("(pointer:fine)").matches;
 const maxY=()=>document.documentElement.scrollHeight-innerHeight;
