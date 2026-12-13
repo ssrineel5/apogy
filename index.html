@@ -31,8 +31,8 @@ a{color:inherit}.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,18px)}
 h2 .wd{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.06em .05em .16em;margin:-.06em -.05em -.16em}
 h2 .wd>span{display:inline-block;transform:translateY(112%) rotate(5deg);transition:transform 1s cubic-bezier(.2,.8,.2,1) calc(var(--i)*70ms),color .3s}
 h2.shown .wd>span{transform:none}h2 .wd>span:hover{color:var(--ac)}
-.btn,.pb,.chip span,.tsw,.slot,.pi{position:relative;overflow:hidden}
-.rip{position:absolute;border-radius:50%;background:currentColor;opacity:.2;transform:scale(0);animation:rip .65s ease-out forwards;pointer-events:none}@keyframes rip{to{transform:scale(1);opacity:0}}
+.btn,.pb,.chip>span,.tsw,.slot,.pi{position:relative;overflow:hidden}
+.rip{position:absolute!important;display:block!important;padding:0!important;margin:0!important;border:0!important;border-radius:50%;background:currentColor;opacity:.2;transform:scale(0);animation:rip .65s ease-out forwards;pointer-events:none}@keyframes rip{to{transform:scale(1);opacity:0}}
 .sprog{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--ac);transform-origin:0 50%;transform:scaleX(0);z-index:40;pointer-events:none}
 .fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80}
 .cur{position:fixed;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;border:1.5px solid #fff;mix-blend-mode:difference;pointer-events:none;z-index:90;transition:width .25s,height .25s,left .25s,top .25s,background .25s,opacity .3s}
@@ -65,7 +65,7 @@ html.fade *{transition:background-color .5s,color .5s,border-color .5s!important
 </style>
 <header class="top" id="hdr"><div class="wrap">
   <a class="brand" href="#top" aria-label="Apogy Labs home"><svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path d="M2 16C6 4 20 4 24 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="13" cy="7" r="2.6" fill="var(--ac)"/></svg>apogy<em> labs</em></a>
-  <a class="nl" href="#work"><span>work</span><span>work</span></a><a class="nl" href="#about"><span>founder</span><span>founder</span></a><a class="nl" href="#offer"><span>what we build</span><span>what we build</span></a>
+  <a class="nl" href="#work"><span>work</span><span>work</span></a><a class="nl" href="#about"><span>founder</span><span>founder</span></a><a class="nl" href="#offer"><span>what we build</span><span>what we build</span></a><a class="nl" href="#pricing"><span>pricing</span><span>pricing</span></a>
   <button class="ic" id="themeBtn" aria-label="Switch light or dark mode"><svg class="moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
 </div></header>
 <main id="main" tabindex="-1">
@@ -332,8 +332,8 @@ form.rf{display:grid;gap:18px}
 .fl textarea{min-height:110px;resize:vertical}
 .who{border:0;padding:0;margin:0}.who legend{padding:0;margin-bottom:10px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chip input{position:absolute;opacity:0;width:1px;height:1px}
-.chip span{display:inline-block;padding:9px 15px;border:1px solid var(--line);border-radius:999px;font:500 14px Geist,sans-serif;cursor:pointer;background:var(--card);transition:transform .25s,background .25s,color .25s,border-color .25s}
-.chip span:hover{border-color:var(--ink);transform:translateY(-2px)}.chip input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}.chip input:focus-visible+span{outline:2px solid var(--ac);outline-offset:2px}
+.chip>span{display:inline-block;padding:9px 15px;border:1px solid var(--line);border-radius:999px;font:500 14px Geist,sans-serif;cursor:pointer;background:var(--card);transition:transform .25s,background .25s,color .25s,border-color .25s}
+.chip>span:hover{border-color:var(--ink);transform:translateY(-2px)}.chip input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}.chip input:focus-visible+span{outline:2px solid var(--ac);outline-offset:2px}
 .otherw{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1),opacity .4s;opacity:0}.otherw>div{overflow:hidden}.otherw.on{grid-template-rows:1fr;opacity:1}
 .done.on{display:block;padding:14px 18px;border-radius:14px;background:var(--acs);border:1px solid var(--ac);color:var(--ink);line-height:1.5}
 .cc{position:absolute;right:0;bottom:-20px;font:500 11px "JetBrains Mono",monospace;color:var(--mute)}.fl select{padding-top:24px}
@@ -354,6 +354,69 @@ main:focus{outline:none}
 .ck-bar{position:fixed;left:16px;bottom:16px;z-index:75;max-width:400px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:0 30px 60px -30px #0006;font-size:14px}.ck-bar[hidden]{display:none}.ck-bar p{margin:0 0 12px;color:var(--ink)}.ck-bar a{color:var(--ac)}.ck-b{display:flex;gap:8px;flex-wrap:wrap}.ck-b .btn{min-height:40px;padding:0 16px;font-size:14px}
 @media(max-width:520px){.ck-bar{left:8px;right:8px;bottom:8px;max-width:none}}.fr a{text-decoration:none}.fr a:hover{color:var(--ac)}
 </style>
+<style>
+.pricing{padding:130px 0;border-top:1px solid var(--line)}
+.pg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:start}
+.pricing .lead{font:400 clamp(22px,2.4vw,30px)/1.3 "Instrument Serif",serif;margin:22px 0 26px}
+.promise{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.promise li{display:flex;gap:12px;align-items:flex-start;font-size:16px;color:var(--ink)}
+.promise li i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--acs);color:var(--ac);display:grid;place-items:center;font:700 13px Geist;font-style:normal;margin-top:1px}
+.promise small{display:block;color:var(--mute);font-size:14px}
+.qb{border:1px solid var(--line);background:var(--card);border-radius:24px;padding:26px;box-shadow:0 30px 60px -40px #0003}
+.qb h3{font-size:30px;margin:0 0 4px}.qb .mono{display:block;margin:18px 0 10px}
+.qchips{display:flex;flex-wrap:wrap;gap:8px}
+.qmeter{margin-top:22px;padding:16px 18px;border-radius:16px;background:var(--bg2)}
+.qmeter .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.qmeter b{font:400 28px "Instrument Serif",serif}.qmeter b em{color:var(--ac)}
+.qmbar{height:8px;border-radius:9px;background:var(--line);margin:12px 0 8px;overflow:hidden}.qmbar i{display:block;height:100%;width:0;background:var(--ac);border-radius:9px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.qmeter p{margin:0;font-size:14px;color:var(--mute)}
+.qb .btn{margin-top:18px}
+.pnote{font-size:14px;color:var(--mute);margin-top:22px}.pnote a{color:var(--ac)}
+@media(max-width:900px){.pg{grid-template-columns:1fr}}
+</style>
+<section class="pricing wrap" id="pricing">
+  <div class="pg">
+    <div>
+      <div class="mono up">pricing</div>
+      <h2 class="up">Quoted, <em>not guessed</em></h2>
+      <p class="lead up">There's no one-size price tag. A signup page for a club and a booking site for a business are very different builds, so every quote is shaped around what you actually need and how much goes into it.</p>
+      <ul class="promise up">
+        <li><i>1</i><span>Free written quote<small>You see exactly what gets built, the timeline and the price before anything starts.</small></span></li>
+        <li><i>2</i><span>Nothing billed until you say yes<small>Approve the quote in writing first. An email counts.</small></span></li>
+        <li><i>3</i><span>No surprise charges<small>Extra work gets its own written price, and you decide if you want it.</small></span></li>
+      </ul>
+      <p class="pnote up">Projects for a club, team or class are approved by an adult who can decide for the group. See the <a href="terms.html">Terms</a> and <a href="refunds.html">Refund Policy</a>.</p>
+    </div>
+    <div class="qb up" id="qb">
+      <h3>Size up your build</h3>
+      <p style="margin:0;color:var(--mute);font-size:15px">Tap what you need. Your quote depends on exactly this.</p>
+      <span class="mono">what you need</span>
+      <div class="qchips" data-g="need">
+        <label class="chip"><input type="checkbox" value="Website" data-w="2"><span>Website</span></label>
+        <label class="chip"><input type="checkbox" value="Signups" data-w="1"><span>Signups</span></label>
+        <label class="chip"><input type="checkbox" value="Scheduling" data-w="1"><span>Scheduling</span></label>
+        <label class="chip"><input type="checkbox" value="Progress board" data-w="1"><span>Progress board</span></label>
+        <label class="chip"><input type="checkbox" value="Event planning" data-w="1"><span>Event planning</span></label>
+        <label class="chip"><input type="checkbox" value="Something custom" data-w="2"><span>Something custom</span></label>
+      </div>
+      <span class="mono">how big</span>
+      <div class="qchips" data-g="size">
+        <label class="chip"><input type="radio" name="qsize" value="1 to 3 pages" data-w="0" checked><span>1 to 3 pages</span></label>
+        <label class="chip"><input type="radio" name="qsize" value="4 to 8 pages" data-w="2"><span>4 to 8 pages</span></label>
+        <label class="chip"><input type="radio" name="qsize" value="9+ pages" data-w="4"><span>9+ pages</span></label>
+      </div>
+      <span class="mono">extras</span>
+      <div class="qchips" data-g="extra">
+        <label class="chip"><input type="checkbox" value="Member logins" data-w="2"><span>Member logins</span></label>
+        <label class="chip"><input type="checkbox" value="Payments or donations" data-w="2"><span>Payments or donations</span></label>
+        <label class="chip"><input type="checkbox" value="Domain and hosting" data-w="1"><span>Domain and hosting</span></label>
+      </div>
+      <div class="qmeter" aria-live="polite"><div class="row"><span class="mono" style="margin:0">build size</span><b id="qsize">Pick <em>something</em></b></div><div class="qmbar"><i id="qbar"></i></div><p id="qdesc">Choose at least one thing you need to see your build size.</p></div>
+      <button class="btn pri" id="qgo" type="button">Get my free quote <span class="ar">→</span></button>
+    </div>
+  </div>
+</section>
+
 <section class="req wrap" id="request">
   <div class="rg">
     <div><div class="mono up">request</div><h2 class="up">Tell me the <em>problem</em></h2><p class="s up">I read every request myself and reply with a plan.</p><p class="s up" style="font-size:15px">Prefer email? Write to <a href="mailto:ssrineel5@gmail.com" style="color:var(--ac)">ssrineel5@gmail.com</a>.</p></div>
@@ -578,7 +641,7 @@ const labs=[...$$(".mono.up")].filter(el=>!el.children.length);const lio=new Int
 labs.forEach(el=>{lio.observe(el);el.addEventListener("mouseenter",()=>scr(el))});
 
 /* click ripple */
-document.addEventListener("pointerdown",e=>{if(RM)return;const b=e.target.closest(".btn,.pb,.chip span,.tsw,.slot,.pi");if(!b)return;const r=b.getBoundingClientRect(),sz=Math.max(r.width,r.height)*2.2,i=document.createElement("span");i.className="rip";i.style.cssText=`width:${sz}px;height:${sz}px;left:${e.clientX-r.left-sz/2}px;top:${e.clientY-r.top-sz/2}px`;b.appendChild(i);setTimeout(()=>i.remove(),700)});
+document.addEventListener("pointerdown",e=>{if(RM)return;const b=e.target.closest(".btn,.pb,.chip>span,.tsw,.slot,.pi");if(!b)return;const r=b.getBoundingClientRect(),sz=Math.max(r.width,r.height)*2.2,i=document.createElement("span");i.className="rip";i.style.cssText=`width:${sz}px;height:${sz}px;left:${e.clientX-r.left-sz/2}px;top:${e.clientY-r.top-sz/2}px`;b.appendChild(i);setTimeout(()=>i.remove(),700)});
 
 if(fine&&!RM){
   /* magnetic buttons */
@@ -598,6 +661,18 @@ $("#chips").addEventListener("change",()=>{const v=$('input[name="who"]:checked'
 $("#fo").addEventListener("input",e=>{const v=e.target.value.trim();$("#otherLbl").textContent=v?`Other: ${v.slice(0,22)}`:"Other ✎"});
 $("#fm").addEventListener("input",e=>{$("#cc").textContent=`${e.target.value.length} / 1200`});
 
+
+/* pricing: build sizer (no prices, just scope) */
+{const qb=$("#qb"),SZ=[["Light","A focused build, quick to launch."],["Standard","A few tools or pages working together."],["Full","A bigger build with custom pieces. We'll plan it in stages."]];
+ const pick=()=>({need:[...qb.querySelectorAll('[data-g="need"] input:checked')].map(i=>i.value),size:qb.querySelector('[data-g="size"] input:checked').value,extra:[...qb.querySelectorAll('[data-g="extra"] input:checked')].map(i=>i.value)});
+ const upd=()=>{const ins=[...qb.querySelectorAll("input:checked")],need=qb.querySelectorAll('[data-g="need"] input:checked').length;const w=ins.reduce((a,i)=>a+(+i.dataset.w||0),0);
+   if(!need){$("#qsize").innerHTML="Pick <em>something</em>";$("#qbar").style.width="0";$("#qdesc").textContent="Choose at least one thing you need to see your build size.";return}
+   const k=w<=3?0:w<=7?1:2;$("#qsize").innerHTML=`<em>${SZ[k][0]}</em> build`;$("#qbar").style.width=Math.min(100,18+w*8)+"%";$("#qdesc").textContent=SZ[k][1]+" Your quote is free."};
+ qb.addEventListener("change",upd);upd();
+ $("#qgo").addEventListener("click",()=>{const p=pick();if(!p.need.length){toast("Pick at least one thing you need");return}
+   const lines=[`I'm interested in: ${p.need.join(", ")}`,`Size: ${p.size}`];if(p.extra.length)lines.push(`Extras: ${p.extra.join(", ")}`);lines.push("","More about what we need: ");
+   const fm=$("#fm");fm.value=lines.join("\n");fm.dispatchEvent(new Event("input"));
+   const y=$("#request").getBoundingClientRect().top+scrollY-70;scrollTo({top:y,behavior:RM?"auto":"smooth"});setTimeout(()=>$("#fn").focus({preventScroll:true}),700);toast("Added to your request")});}
 /* keyboard fun */
 let keysOn=true;$("#keysT").addEventListener("click",e=>{keysOn=!keysOn;e.currentTarget.setAttribute("aria-pressed",keysOn);e.currentTarget.textContent=keysOn?"shortcuts on":"shortcuts off"});
 {const bar=$("#ckBar");let st=null;try{st=localStorage.getItem("apogyStore")}catch(e){}
