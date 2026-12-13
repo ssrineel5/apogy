@@ -335,6 +335,7 @@ form.rf{display:grid;gap:18px}
 .chip span{display:inline-block;padding:9px 15px;border:1px solid var(--line);border-radius:999px;font:500 14px Geist,sans-serif;cursor:pointer;background:var(--card);transition:transform .25s,background .25s,color .25s,border-color .25s}
 .chip span:hover{border-color:var(--ink);transform:translateY(-2px)}.chip input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}.chip input:focus-visible+span{outline:2px solid var(--ac);outline-offset:2px}
 .otherw{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1),opacity .4s;opacity:0}.otherw>div{overflow:hidden}.otherw.on{grid-template-rows:1fr;opacity:1}
+.done.on{display:block;padding:14px 18px;border-radius:14px;background:var(--acs);border:1px solid var(--ac);color:var(--ink);line-height:1.5}
 .cc{position:absolute;right:0;bottom:-20px;font:500 11px "JetBrains Mono",monospace;color:var(--mute)}.fl select{padding-top:24px}
 .fl label{position:absolute;left:0;top:20px;color:var(--mute);pointer-events:none;transition:.25s;font-size:17px}
 .fl input:focus,.fl textarea:focus,.fl select:focus{outline:none;border-color:var(--ac)}
@@ -373,7 +374,7 @@ main:focus{outline:none}
       <input type="checkbox" name="botcheck" id="fbot" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <p class="fine">Pressing send delivers your message to ssrineel5@gmail.com through Web3Forms, a form-delivery service. I use your name, email and message only to reply about your request. This site doesn't store any of it. See the <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms</a>.</p>
       <div><button class="btn pri" id="sendB"><span id="sendT">Send request</span> <span class="ar">→</span></button></div>
-      <p class="done" id="done" role="status">Sent! I'll reply to the email you gave with a plan.</p>
+      <p class="done" id="done" role="status"></p>
     </form>
   </div>
 </section>
@@ -509,7 +510,7 @@ $("#rf").addEventListener("submit",async e=>{e.preventDefault();if(sending)retur
   try{const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
       body:JSON.stringify({access_key:"3c24938a-1986-44c4-9c59-7709f51a5241",subject:`New Apogy request from ${name} (${who})`,from_name:"apogy.app",name,email,who_its_for:who,message:msg||"(no message)",botcheck:$("#fbot").checked})});
     const j=await r.json().catch(()=>({}));if(!r.ok||!j.success)throw new Error(j.message||"send failed");
-    done.textContent="Sent! I'll reply to the email you gave with a plan.";done.classList.add("on");T.textContent="✓ Sent";confetti(...ctr($("#sendB")),120);toast("Request sent");
+    done.innerHTML=`<b>Sent!</b> Check your email at <b>${esc(email)}</b> shortly. I'll reply from <b>ssrineel5@gmail.com</b> with a plan. If you don't see it, look in your spam or promotions folder.`;done.classList.add("on");T.textContent="✓ Sent";confetti(...ctr($("#sendB")),120);toast("Request sent");
     $("#rf").reset();$("#otherW").classList.remove("on");$("#otherLbl").textContent="Other ✎";$("#cc").textContent="0 / 1200";$("#fmL").textContent="What does your club need?"}
   catch(err){done.innerHTML=`Couldn't send right now. <a href="mailto:ssrineel5@gmail.com?subject=${encodeURIComponent("Request from "+name)}&body=${encodeURIComponent(body)}" style="color:var(--ac)">Email it instead</a> and it'll reach me.`;done.classList.add("on");T.textContent="Send request";toast("Couldn't send. Try the email link.")}
   finally{sending=false;setTimeout(()=>{if(T.textContent==="✓ Sent")T.textContent="Send request"},3500)}});
