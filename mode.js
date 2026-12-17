@@ -1,0 +1,1 @@
+(()=>{const r=document.documentElement;let t=null;try{t=localStorage.getItem("srTheme2")}catch(e){}if(t!=="dark"&&t!=="light"){const c=(r.style.colorScheme||"").trim();t=c==="dark"||c==="light"?c:(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}r.dataset.mode=t})()
